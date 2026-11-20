@@ -49,3 +49,6 @@ experiments/sigmod/logs/*
 autogluon_*/
 Autogluon*/
 ag_*/
+# pixi environments
+.pixi/*
+!.pixi/config.toml

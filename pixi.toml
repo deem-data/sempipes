@@ -1,0 +1,17 @@
+[workspace]
+authors = ["Moritz Eckardt <327447386+moritzeckardt@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "sempipes"
+platforms = ["win-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "3.12.*"
+joblib = "1.5.3.*"
+
+[pypi-dependencies]
+sempipes = { path = ".", editable = true }
+torchaudio = "==2.9.1"
+ipykernel = ">=7.4.0, <8"
