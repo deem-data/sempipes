@@ -7,7 +7,7 @@ def configure_saia():
     load_dotenv()
 
     saia = LLM(
-        name="openai/glm-5.3",
+        name=os.environ.get("SAIA_MODEL", "openai/glm-5.3"),
         parameters={
             "api_key": os.environ["SAIA_API_KEY"],
             "api_base": os.environ["SAIA_API_BASE"],
