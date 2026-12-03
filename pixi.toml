@@ -1,0 +1,28 @@
+[workspace]
+authors = ["Moritz Eckardt <327447386+moritzeckardt@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "sempipes"
+platforms = ["win-64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+ts-data = "python -m timeseries.datasets"
+ts-baselines = "python -m timeseries.run_baselines"
+check-llm = "python -m timeseries.check_llm"
+
+[dependencies]
+python = "3.12.*"
+joblib = "1.5.3.*"
+
+[pypi-dependencies]
+sempipes = { path = ".", editable = true }
+torchaudio = "==2.9.1"
+ipykernel = ">=7.4.0, <8"
+tsfresh = ">=0.21.2, <0.22"
+wfdb = ">=5.0.0, <6"
+yfinance = ">=1.8.0, <2"
+
+[pypi-options.dependency-overrides]
+# 'logging' on PyPI is an obsolete 2013 package (pyproject pins it by mistake). SemPipes only uses
+# Python's built-in logging module, and the sdist cannot be extracted on macOS, so never install it.
+logging = { version = ">=0.4.9.6,<0.5.0.0", env-markers = "python_version < '3'" }

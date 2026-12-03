@@ -49,3 +49,10 @@ experiments/sigmod/logs/*
 autogluon_*/
 Autogluon*/
 ag_*/
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# time-series project
+timeseries/data_cache/
+timeseries/results/
