@@ -4,6 +4,7 @@ from litellm import batch_completion, completion
 from tqdm import tqdm
 
 from sempipes.config import get_config
+from sempipes.llm.academiccloud import litellm_kwargs
 from sempipes.llm.utils import unwrap_json, unwrap_python
 from sempipes.logging import get_logger
 
@@ -50,9 +51,8 @@ def _generate_code_from_messages(messages: list[dict]) -> str:
     logger.info(f"Querying '{code_gen_llm.name}' with {len(messages)} messages...'")
 
     response = completion(
-        model=code_gen_llm.name,
         messages=messages,
-        **code_gen_llm.parameters,
+        **litellm_kwargs(code_gen_llm),
     )
     _log_token_usage(response)
 
@@ -145,9 +145,8 @@ def batch_generate_results(
         message_batch = prompts[start_index : start_index + batch_size]
 
         responses = batch_completion(
-            model=batch_llm.name,
             messages=message_batch,
-            **batch_llm.parameters,
+            **litellm_kwargs(batch_llm),
         )
 
         for response in responses:
@@ -189,9 +188,8 @@ def batch_generate_results_retries(
             message_batch = retry_prompts[start_index : start_index + batch_size]
             try:
                 responses = batch_completion(
-                    model=batch_llm.name,
                     messages=message_batch,
-                    **batch_llm.parameters,
+                    **litellm_kwargs(batch_llm),
                 )
                 for response in responses:
                     try:

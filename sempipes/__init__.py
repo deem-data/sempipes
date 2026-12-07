@@ -18,6 +18,7 @@ from sempipes.operators.sem_gen_features_caafe import sem_gen_features
 from sempipes.operators.sem_clean import sem_clean
 from sempipes.operators import sem_fillna
 from sempipes.config import get_config, LLM, update_config
+from sempipes.llm.academiccloud import academiccloud_llm
 # pylint: enable=wrong-import-position,wrong-import-order
 
 # Monkey-patch skrub DataOp to include our semantic operators
@@ -43,4 +44,4 @@ def as_y(op: DataOp, description: str):
     return op.skb.mark_as_y().skb.set_description(description)
 
 
-__all__ = ["as_X", "as_y", "sem_choose", "get_config", "update_config", "LLM"]
+__all__ = ["as_X", "as_y", "sem_choose", "get_config", "update_config", "LLM", "academiccloud_llm"]
